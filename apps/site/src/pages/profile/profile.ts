@@ -67,6 +67,18 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    name: "TxCasino — 모바일 웹 소셜 슬롯",
+    problem: "화면 크기와 방향이 바뀌는 모바일 웹에서, 실시간 그래픽 연출과 잔액 같은 상태 처리를 함께 다뤄야 했습니다.",
+    work: [
+      "React 가 로비 · 배당표 · 베팅 · 잔액 표시를, PixiJS 가 프레임마다 바뀌는 릴을 맡도록 나눴습니다.",
+      "지급은 슬롯 세션에서 스핀당 한 번만 처리합니다. 애니메이션 완료 콜백이 지급하지 않아, 연출이 끊겨도 잔액이 중복 반영되지 않습니다.",
+      "세로 · 가로 기준 영역과 ResizeObserver 로 화면 회전과 주소창 변화에 맞춰 배율을 다시 계산합니다."
+    ],
+    role: "기획 · 설계 · 구현",
+    tech: ["React", "PixiJS", "TypeScript", "NestJS", "pnpm 모노레포"],
+    links: [{ label: "Preview", href: "https://code7004.github.io/TxCasinoPreview/" }]
+  },
+  {
     name: "txstack",
     problem: "여러 서비스가 같은 UI 컴포넌트와 HTTP 설정을 각자 소스 폴더에 복사해 쓰고 있어, 고칠 때마다 서비스마다 다시 고쳐야 했습니다.",
     work: [
