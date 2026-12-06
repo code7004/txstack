@@ -9,3 +9,26 @@
 | docs 여섯 칸 — `project · rules · requirements · plans · verification · reports` (process/docs-structure.md 1장) | 패키지 번호 폴더 `docs/00X_<패키지>/` (컴포넌트 · API 마다 한 장) + 상시 문서 `docs/NNN_*.md` · `reports/`         | 라이브러리 저장소라 문서의 단위가 작업이 아니라 공개 API 다. 소비자 AI 가이드가 이 폴더를 그대로 묶어 싣는다 |
 | 지금 상태는 `CURRENT.md` (process/docs-structure.md 3장)                                                         | `docs/README.md` 의 진행 표가 갖는다                                                                               | 이식 단계부터 그 자리였다. 두 곳에 두면 갈라진다                                                             |
 | 요구사항 → 계획 → 구현 → 검증 → 보고 (process/workflow.md)                                                       | 컴포넌트 하나를 이식 순서(S1 문서 → S2 구현 → S3 테스트 → S4 스토리 → 사용자 확인)로 끝까지 관통한다 — `CLAUDE.md` | 공개 API 를 예제 코드로 먼저 합의하는 것이 계획 문서의 몫을 한다                                             |
+
+## 도구 분담 — Codex 와 Claude Code
+
+dev-guide `process/agents.md` 1장: 도구가 둘이면 그 나눔을 여기 적는다. 2026-12-06 정했다.
+
+| 도구        | 맡는 것                                        |
+| ----------- | ---------------------------------------------- |
+| Codex       | 기획 · 요구사항 · 구현 계획 작성 · 산출물 검수 |
+| Claude Code | 구현 · 테스트 · 결과 기록                      |
+
+- 두 도구 모두 **역할별 채팅 넷**을 같은 이름으로 둔다. 같은 역할의 다음 작업은 그 채팅에서 이어간다
+
+  | 역할                    | 범위                                                                                 |
+  | ----------------------- | ------------------------------------------------------------------------------------ |
+  | 공용 패키지             | `packages/{ui,route-meta,hooks,axios,fns}` · 패키지 문서 · AI 가이드(`docs/013`)     |
+  | 사이트·Storybook·스타터 | `apps/site` · `apps/storybook` · `templates/starter` · 사이트 문서                   |
+  | 개발 가이드             | `packages/dev-guide` · `docs/014_dev_guide` · 이 문서                                |
+  | 도구·배포               | 루트 설정 · `scripts/verify-packages*` · `.github/workflows` · `.changeset` · 릴리스 |
+
+- 새 채팅은 같은 역할에서 큰 작업 둘을 동시에 하거나, 기존 채팅을 이어가기 어려울 때만 연다.
+  동시에 할 때는 같은 파일을 두 채팅이 고치지 않는다(worktree)
+- 넘길 때는 작업 번호 · 요구사항 경로 · 변경 범위 · 수용 기준 · 영향받는 앱·패키지·템플릿 · 결과 기록 위치를 적는다.
+  요구사항은 `docs/NNN_*.md` 작업안이나 패키지 문서 한 장이고, 결과는 그 문서에, 상태는 `docs/README.md` 에만 쓴다
